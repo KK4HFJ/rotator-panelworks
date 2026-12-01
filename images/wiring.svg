@@ -1,0 +1,49 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="800" fill="#f6f7f9"/>
+<text x="600" y="60" font-size="40" font-weight="bold" text-anchor="middle" fill="#1d2733">Wiring the model rotator</text>
+<!-- board -->
+<rect x="50" y="110" width="330" height="430" rx="16" fill="#1d3b5c"/>
+<text x="215" y="155" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">ESP32 / Uno</text>
+<g font-size="24" fill="#fff">
+<text x="80" y="230">GPIO 13 / D8</text>
+<text x="80" y="290">GPIO 14 / D9</text>
+<text x="80" y="350">GPIO 27 / D10</text>
+<text x="80" y="410">GPIO 33 / D11</text>
+<text x="80" y="470">VIN / 5V</text>
+<text x="80" y="520">GND</text>
+</g>
+<g fill="#ffd27f"><circle cx="370" cy="222" r="9"/><circle cx="370" cy="282" r="9"/><circle cx="370" cy="342" r="9"/><circle cx="370" cy="402" r="9"/><circle cx="370" cy="462" r="9"/><circle cx="370" cy="512" r="9"/></g>
+<!-- ULN2003 -->
+<rect x="600" y="160" width="260" height="380" rx="16" fill="#2a7a3b"/>
+<text x="730" y="200" font-size="28" font-weight="bold" text-anchor="middle" fill="#fff">ULN2003</text>
+<g font-size="24" fill="#fff">
+<text x="640" y="230">IN1</text><text x="640" y="290">IN2</text><text x="640" y="350">IN3</text><text x="640" y="410">IN4</text>
+<text x="640" y="470">+  (5 V)</text><text x="640" y="520">-  (GND)</text>
+</g>
+<g fill="#ffd27f"><circle cx="612" cy="222" r="9"/><circle cx="612" cy="282" r="9"/><circle cx="612" cy="342" r="9"/><circle cx="612" cy="402" r="9"/><circle cx="612" cy="462" r="9"/><circle cx="612" cy="512" r="9"/></g>
+<g stroke-width="5" fill="none">
+<line x1="370" y1="222" x2="612" y2="222" stroke="#ff7f0e"/>
+<line x1="370" y1="282" x2="612" y2="282" stroke="#e377c2"/>
+<line x1="370" y1="342" x2="612" y2="342" stroke="#bcbd22"/>
+<line x1="370" y1="402" x2="612" y2="402" stroke="#17becf"/>
+<line x1="370" y1="462" x2="612" y2="462" stroke="#d62728"/>
+<line x1="370" y1="512" x2="612" y2="512" stroke="#111"/>
+</g>
+<!-- motor -->
+<circle cx="1040" cy="330" r="110" fill="#c9d3dc" stroke="#5a6b7a" stroke-width="5"/>
+<circle cx="1040" cy="330" r="18" fill="#ffd27f" stroke="#7a5a00" stroke-width="3"/>
+<text x="1040" y="480" font-size="26" font-weight="bold" text-anchor="middle" fill="#1d2733">28BYJ-48</text>
+<text x="1040" y="512" font-size="21" text-anchor="middle" fill="#555">5-wire plug</text>
+<path d="M860 330 C 900 330, 900 330, 930 330" stroke="#5a6b7a" stroke-width="10" fill="none"/>
+<!-- pointer -->
+<polygon points="1040,240 1028,330 1052,330" fill="#d62728"/>
+<!-- notes -->
+<rect x="50" y="580" width="1100" height="190" rx="12" fill="#ffffff" stroke="#c4ccd4" stroke-width="2"/>
+<g font-size="22" fill="#1d2733">
+<text x="75" y="620">• Classic ESP32 DevKit: + to VIN (USB 5 V).  Uno/Nano/Mega: + to 5V.</text>
+<text x="75" y="656">• ESP32-S3: IN1-IN4 on GPIO 4, 5, 6, 7. Its 5V pin is an input, so feed the ULN2003 + from</text>
+<text x="100" y="688">a separate 5 V supply, with its GND joined to the board's GND.</text>
+<text x="75" y="724">• Glue a pointer to the shaft over a printed compass card. Turn it to N before the first power-up.</text>
+<text x="75" y="758">• Pins are set at the top of gs232_rotator.ino.</text>
+</g>
+</svg>

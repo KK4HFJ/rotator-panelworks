@@ -1,0 +1,255 @@
+{
+ "name": "Rotator",
+ "caption": "Antenna Rotator (GS-232B) - PanelWorks",
+ "width": 900,
+ "height": 620,
+ "code": "Rotator.py",
+ "objects": {
+  "lblTitle": {
+   "type": "Label",
+   "Caption": "Antenna Rotator",
+   "FontSize": 15,
+   "FontBold": true,
+   "Left": 15,
+   "Top": 10,
+   "Width": 300,
+   "Height": 28
+  },
+  "shpLink": {
+   "type": "Shape",
+   "FillColor": "gray",
+   "Left": 330,
+   "Top": 15,
+   "Width": 18,
+   "Height": 18
+  },
+  "lblLink": {
+   "type": "Label",
+   "Caption": "Looking for the rotator...",
+   "Left": 354,
+   "Top": 14,
+   "Width": 530,
+   "Height": 20
+  },
+  "picCompass": {
+   "type": "PictureBox",
+   "BackColor": "#1b2027",
+   "Left": 15,
+   "Top": 48,
+   "Width": 430,
+   "Height": 430
+  },
+  "lblHint": {
+   "type": "Label",
+   "Caption": "Click the compass to turn the antenna there. Drag to aim first.",
+   "Left": 15,
+   "Top": 482,
+   "Width": 430,
+   "Height": 20
+  },
+  "fraHeading": {
+   "type": "Frame",
+   "Caption": "Antenna heading",
+   "Left": 460,
+   "Top": 48,
+   "Width": 425,
+   "Height": 120
+  },
+  "segAz": {
+   "type": "SegmentDisplay",
+   "Style": "LED",
+   "Digits": 3,
+   "Decimals": 0,
+   "Value": "0",
+   "Left": 475,
+   "Top": 72,
+   "Width": 150,
+   "Height": 80
+  },
+  "lblDeg": {
+   "type": "Label",
+   "Caption": "degrees",
+   "Left": 630,
+   "Top": 118,
+   "Width": 60,
+   "Height": 20
+  },
+  "lblTarget": {
+   "type": "Label",
+   "Caption": "target: --",
+   "FontSize": 11,
+   "FontBold": true,
+   "Left": 700,
+   "Top": 78,
+   "Width": 180,
+   "Height": 22
+  },
+  "lblMoving": {
+   "type": "Label",
+   "Caption": "stopped",
+   "Left": 700,
+   "Top": 104,
+   "Width": 180,
+   "Height": 20
+  },
+  "fraManual": {
+   "type": "Frame",
+   "Caption": "Turn by hand",
+   "Left": 460,
+   "Top": 178,
+   "Width": 425,
+   "Height": 110
+  },
+  "cmdCCW": {
+   "type": "CommandButton",
+   "Caption": "< CCW",
+   "Left": 475,
+   "Top": 202,
+   "Width": 120,
+   "Height": 34
+  },
+  "cmdStop": {
+   "type": "CommandButton",
+   "Caption": "STOP",
+   "BackColor": "#d62728",
+   "ForeColor": "white",
+   "FontBold": true,
+   "Left": 610,
+   "Top": 202,
+   "Width": 120,
+   "Height": 34
+  },
+  "cmdCW": {
+   "type": "CommandButton",
+   "Caption": "CW >",
+   "Left": 745,
+   "Top": 202,
+   "Width": 120,
+   "Height": 34
+  },
+  "lblSpeed": {
+   "type": "Label",
+   "Caption": "Speed X4 (fastest)",
+   "Left": 475,
+   "Top": 250,
+   "Width": 150,
+   "Height": 20
+  },
+  "sldSpeed": {
+   "type": "Slider",
+   "Min": 1,
+   "Max": 4,
+   "Value": 4,
+   "Left": 630,
+   "Top": 244,
+   "Width": 235,
+   "Height": 36
+  },
+  "fraGoto": {
+   "type": "Frame",
+   "Caption": "Go to a bearing",
+   "Left": 460,
+   "Top": 298,
+   "Width": 425,
+   "Height": 62
+  },
+  "txtBearing": {
+   "type": "TextBox",
+   "Text": "",
+   "Left": 475,
+   "Top": 322,
+   "Width": 120,
+   "Height": 26
+  },
+  "cmdGo": {
+   "type": "CommandButton",
+   "Caption": "Go",
+   "Left": 610,
+   "Top": 320,
+   "Width": 120,
+   "Height": 30
+  },
+  "fraGrid": {
+   "type": "Frame",
+   "Caption": "Point at a grid square",
+   "Left": 460,
+   "Top": 370,
+   "Width": 425,
+   "Height": 135
+  },
+  "lblMy": {
+   "type": "Label",
+   "Caption": "My grid",
+   "Left": 475,
+   "Top": 396,
+   "Width": 70,
+   "Height": 20
+  },
+  "txtMyGrid": {
+   "type": "TextBox",
+   "Text": "",
+   "Left": 545,
+   "Top": 393,
+   "Width": 90,
+   "Height": 26
+  },
+  "lblDx": {
+   "type": "Label",
+   "Caption": "DX grid",
+   "Left": 650,
+   "Top": 396,
+   "Width": 60,
+   "Height": 20
+  },
+  "txtDxGrid": {
+   "type": "TextBox",
+   "Text": "",
+   "Left": 710,
+   "Top": 393,
+   "Width": 90,
+   "Height": 26
+  },
+  "chkLong": {
+   "type": "CheckBox",
+   "Caption": "Long path",
+   "Left": 475,
+   "Top": 428,
+   "Width": 120,
+   "Height": 22
+  },
+  "cmdPoint": {
+   "type": "CommandButton",
+   "Caption": "Point at it",
+   "Left": 610,
+   "Top": 425,
+   "Width": 120,
+   "Height": 30
+  },
+  "lblPath": {
+   "type": "Label",
+   "Caption": "",
+   "Left": 475,
+   "Top": 465,
+   "Width": 400,
+   "Height": 34
+  },
+  "lstLog": {
+   "type": "ListBox",
+   "Left": 15,
+   "Top": 510,
+   "Width": 870,
+   "Height": 95
+  },
+  "ser1": {
+   "type": "Serial",
+   "Port": "${ROTATOR_PORT:-socket://127.0.0.1:2323}",
+   "Settings": "9600,n,8,1",
+   "Terminator": "LF"
+  },
+  "tmrPoll": {
+   "type": "Timer",
+   "Interval": 500,
+   "Enabled": false
+  }
+ }
+}

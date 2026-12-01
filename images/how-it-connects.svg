@@ -1,0 +1,45 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="800" fill="#f6f7f9"/>
+<text x="600" y="62" font-size="42" font-weight="bold" text-anchor="middle" fill="#1d2733">How the panel turns the antenna</text>
+<!-- PC -->
+<rect x="40" y="120" width="330" height="260" rx="18" fill="#ffffff" stroke="#1f77b4" stroke-width="5"/>
+<text x="205" y="170" font-size="32" font-weight="bold" text-anchor="middle" fill="#1f77b4">PC / Pi</text>
+<text x="205" y="215" font-size="26" text-anchor="middle" fill="#333">PanelWorks panel</text>
+<text x="205" y="252" font-size="26" text-anchor="middle" fill="#333">Serial control ser1</text>
+<text x="205" y="318" font-size="22" text-anchor="middle" fill="#666">or rotator_sim.py</text>
+<text x="205" y="346" font-size="22" text-anchor="middle" fill="#666">(no rotator needed)</text>
+<!-- controller -->
+<rect x="790" y="120" width="370" height="260" rx="18" fill="#ffffff" stroke="#2ca02c" stroke-width="5"/>
+<text x="975" y="170" font-size="29" font-weight="bold" text-anchor="middle" fill="#2ca02c">GS-232B controller</text>
+<text x="975" y="215" font-size="25" text-anchor="middle" fill="#333">a real Yaesu GS-232B</text>
+<text x="975" y="250" font-size="25" text-anchor="middle" fill="#333">or my sketch on an</text>
+<text x="975" y="285" font-size="25" text-anchor="middle" fill="#333">ESP32 / Uno / Mega</text>
+<text x="975" y="335" font-size="22" text-anchor="middle" fill="#666">9600 baud, 8N1</text>
+<!-- link -->
+<line x1="370" y1="200" x2="790" y2="200" stroke="#1d2733" stroke-width="5"/>
+<polygon points="790,200 770,190 770,210" fill="#1d2733"/>
+<text x="580" y="185" font-size="24" text-anchor="middle" fill="#1d2733">C2   M052   R   L   S   X4</text>
+<line x1="790" y1="290" x2="370" y2="290" stroke="#1d2733" stroke-width="5"/>
+<polygon points="370,290 390,280 390,300" fill="#1d2733"/>
+<text x="580" y="275" font-size="24" text-anchor="middle" fill="#1d2733">AZ=052  EL=000</text>
+<text x="580" y="335" font-size="20" text-anchor="middle" fill="#555">USB, RS-232, or socket:// (sim)</text>
+<!-- rotators -->
+<rect x="700" y="450" width="460" height="80" rx="10" fill="#e7f3e7" stroke="#2ca02c" stroke-width="3"/>
+<text x="930" y="485" font-size="24" text-anchor="middle" fill="#1d2733">Yaesu G-450 / G-800 / G-1000...</text>
+<text x="930" y="515" font-size="20" text-anchor="middle" fill="#555">through the GS-232B box</text>
+<rect x="700" y="555" width="460" height="80" rx="10" fill="#fff4e0" stroke="#ff7f0e" stroke-width="3"/>
+<text x="930" y="590" font-size="24" text-anchor="middle" fill="#1d2733">28BYJ-48 + ULN2003 model rotator</text>
+<text x="930" y="620" font-size="20" text-anchor="middle" fill="#555">a pointer on a printed compass card</text>
+<line x1="975" y1="380" x2="975" y2="450" stroke="#2ca02c" stroke-width="5"/>
+<!-- other software -->
+<rect x="40" y="450" width="330" height="185" rx="18" fill="#ffffff" stroke="#9467bd" stroke-width="5"/>
+<text x="205" y="495" font-size="27" font-weight="bold" text-anchor="middle" fill="#9467bd">Same controller,</text>
+<text x="205" y="530" font-size="27" font-weight="bold" text-anchor="middle" fill="#9467bd">other programs</text>
+<text x="205" y="572" font-size="21" text-anchor="middle" fill="#333">hamlib rotctl / rotctld</text>
+<text x="205" y="604" font-size="21" text-anchor="middle" fill="#333">(model 603 or 611)</text>
+<line x1="370" y1="540" x2="790" y2="370" stroke="#9467bd" stroke-width="4" stroke-dasharray="10 8"/>
+<!-- example -->
+<rect x="40" y="670" width="1120" height="105" rx="12" fill="#1d2733"/>
+<text x="70" y="712" font-size="25" fill="#9fe39f" font-family="DejaVu Sans Mono, monospace">panel → M052&lt;CR&gt;          turn to 52 degrees (Europe from FN31)</text>
+<text x="70" y="752" font-size="25" fill="#ffd27f" font-family="DejaVu Sans Mono, monospace">panel → C2&lt;CR&gt;    rotator → AZ=052  EL=000&lt;CR&gt;&lt;LF&gt;</text>
+</svg>
