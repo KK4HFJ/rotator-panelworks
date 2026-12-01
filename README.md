@@ -9,7 +9,8 @@ A desktop panel for an **antenna rotator with a Yaesu GS-232B computer interface
 - CCW / STOP / CW buttons and a speed slider (X1–X4).
 - **Point at a grid square:** type your Maidenhead locator and the DX station's, and it works out
   the great-circle bearing and distance (short or long path) and turns there.
-- It never turns through the end stop at north, just like the real rotator, so the coax doesn't wind up.
+- It never turns through the end stop, just like the real rotator, so the coax doesn't wind up.
+- 450-degree rotators use their overlap to take the shorter way, and south-stop rotators show true bearings.
 
 **Step-by-step tutorial:** [Antenna Rotator Controller With a Click-to-Turn Compass on Instructables](https://www.instructables.com/Antenna-Rotator-Controller-With-a-Click-to-Turn-Co/)
 
@@ -30,9 +31,10 @@ There's no rotator on my desk, so the repo also has:
 | `Rotator.json` | The form: controls and their properties (open it in the PanelWorks designer) |
 | `Rotator.py` | The event procedures: the GS-232B link, the compass, buttons, grid-square bearings |
 | `rotator_sim.py` | A pretend GS-232B rotator on `socket://127.0.0.1:2323` |
+| `firmware/gs232_bridge/` | Puts a real GS-232B on Wi-Fi: an ESP32 and a MAX3232 board pass its RS-232 through to TCP port 2323 |
 | `firmware/gs232_rotator/` | The model rotator sketch (`gs232_rotator.ino`) and its GS-232B core (`gs232.h`) |
 | `test/test_gs232.cpp` | Tests for `gs232.h` on a PC, and a stand-in board for hamlib |
-| `test/panel_test.py` | Drives the panel against the simulator through PanelWorks' MCP server |
+| `test/panel_test.py` | Drives the panel against the simulator through PanelWorks' MCP server (`--modes`: a south-stop, 450-degree rotator) |
 | `hardware/compass-card.pdf` | A printable compass card and pointer for the model rotator (US Letter or A4, print at 100%) |
 | `images/` | Screenshots and diagrams |
 
@@ -63,6 +65,41 @@ export MY_GRID=EM66                                  # your grid square (optiona
 ```
 
 To change the panel, open it in the designer: `python -m panelworks Rotator.json --design`.
+
+### Settings
+
+| Variable | Default | What it's for |
+|---|---|---|
+| `ROTATOR_PORT` | `socket://127.0.0.1:2323` (the simulator) | `COM5`, `/dev/ttyUSB0`, or `socket://rotator.local:2323` for the Wi-Fi bridge |
+| `MY_GRID` | `FN31` | your Maidenhead grid square |
+| `ROTATOR_RANGE` | 360, sends nothing | `450` for a 450-degree rotator (DXA/DXC series, G-5500): uses the overlap and sends `P45`. `360` sends `P36`. |
+| `ROTATOR_STOP` | `N` | `S` if the end stop is at south. The GS-232B counts from the stop, so the panel adds 180. |
+
+## Connecting a real GS-232B
+
+![Two ways to connect a GS-232B](images/gs232b-connect.png)
+
+The GS-232B plugs into the rotator controller's **EXT CONTROL** socket with its 5-pin cable, runs on
+12 V DC (70 mA), and has a **DB-9 male RS-232C** port: 9600 baud, 8N1, pin 2 TxD, 3 RxD, 5 ground,
+7 RTS, 8 CTS.
+
+- **USB:** a USB-to-RS-232 adapter plus a **straight-through** DB-9 female-to-female cable (not
+  null-modem). On Linux or a Pi, add yourself to the `dialout` group.
+- **Wi-Fi:** `firmware/gs232_bridge` on an ESP32 with a MAX3232 board, wired as above. Copy
+  `secrets.example.h` to `secrets.h` with your Wi-Fi details, upload, and set
+  `ROTATOR_PORT=socket://rotator.local:2323` (or the IP it prints on USB).
+- **RS-232 swings ±6 to ±12 V.** Never wire it straight to an ESP32 or Raspberry Pi pin. Check first:
+  with the GS-232B on, pin 2 idles at about −6 to −12 V against pin 5; that's the one for R1IN.
+- **Baud rate:** the GS-232B sets it from the first carriage returns it receives within 15 s of
+  power-up. Start the panel, then switch the GS-232B on.
+- **Calibrate once** from a terminal (9600, CR line ends): rotator fully CCW, send `O` then `Y`;
+  fully CW, send `F`, adjust the controller's OUT VOL ADJ until it reads the full turn (450 on a
+  DXA/DXC), then Enter. The GS-232B manual has the page for each rotator.
+
+![The panel set for a south-stop, 450-degree rotator](images/panel-south-450.png)
+
+Not tested yet: a real GS-232B (this section follows Yaesu's manual and hamlib's driver), and the
+bridge sketch on hardware (it's syntax-checked only).
 
 ## The GS-232B protocol in one table
 
@@ -125,7 +162,7 @@ g++ -std=c++11 -Wall -Wextra -I../firmware/gs232_rotator test_gs232.cpp -o test_
   - the speed slider;
   - FN31 → JO01 (52 degrees, 5,524 km) and the long path (232 degrees);
   - that a bad grid square is refused.
-  All 13 checks pass.
+  All 13 checks pass, and `--modes` adds 7 more for a south-stop, 450-degree rotator (all pass).
 
 **On hardware (1 Dec 2026)**, on a classic ESP32 with a ULN2003 and 28BYJ-48 (Arduino core 3.3.12): it builds clean (21 % flash, 6 % RAM), and every step passes:
 - `M090` turns clockwise and reaches 90 in about 1.3 s.

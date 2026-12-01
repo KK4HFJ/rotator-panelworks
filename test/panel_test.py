@@ -5,6 +5,10 @@
     python test/panel_test.py
 
 It clicks things the way you would and reads back what the panel shows.
+
+    python test/panel_test.py --modes      a south-stop, 450-degree rotator instead:
+        python rotator_sim.py --speed 30 --start 350 -q &
+        ROTATOR_RANGE=450 ROTATOR_STOP=S python -m panelworks Rotator.json --port 8765 &
 """
 import asyncio
 import json
@@ -48,6 +52,10 @@ async def main():
                 await asyncio.sleep(seconds)
 
             await settle(2)
+            if "--modes" in sys.argv:
+                await modes(get, fire, setp, check, settle)
+                print("\nall passed" if not fails else f"\n{fails} FAILED")
+                return fails
             check(await get("shpLink", "FillColor") == "lime green", "link lamp green: the rotator answers",
                   await get("lblLink", "Caption"))
             check(str(await get("segAz", "Value")) in ("0", "0.0"), "heading 0 at start", await get("segAz", "Value"))
@@ -107,6 +115,35 @@ async def main():
 
     print("\nall passed" if not fails else f"\n{fails} FAILED")
     return fails
+
+
+async def modes(get, fire, setp, check, settle):
+    """South stop, 450 degrees. The simulator starts at raw 350: 350 + 180 = true 170."""
+    def val(v):
+        return round(float(v))
+    check(await get("shpLink", "FillColor") == "lime green", "link lamp green", await get("lblLink", "Caption"))
+    check(val(await get("segAz", "Value")) == 170, "raw 350 shows as true 170 (stop at south)",
+          await get("segAz", "Value"))
+    # 190 true = raw 10 or raw 370. From raw 350, 370 is 20 degrees away; 10 is 340 the other way.
+    await setp("txtBearing", "Text", "190")
+    await fire("cmdGo", "Click")
+    await settle(0.3)
+    check("190" in await get("lblTarget", "Caption"), "Go 190: target shows 190", await get("lblTarget", "Caption"))
+    await settle(2.5)                                    # 20 degrees at 30/s; the long way takes 11 s
+    check(val(await get("segAz", "Value")) == 190, "arrives at 190 within 3 s: it used the overlap",
+          await get("segAz", "Value"))
+    # click due north: true 0 = raw 180, the middle of its range. From raw 370 it turns back
+    # counter-clockwise 190 degrees (through west), never through the stop at south.
+    await fire("picCompass", "Click", [0.0, 0.8])
+    await settle(0.3)
+    check("target: 0 deg" == await get("lblTarget", "Caption"), "click north: target 0", await get("lblTarget", "Caption"))
+    await settle(7.5)                                    # raw 370 -> 180: 190 degrees
+    check(val(await get("segAz", "Value")) == 0, "arrives at north", await get("segAz", "Value"))
+    # 10 true = raw 190 (190 + 360 is past 450, so there's only one way)
+    await setp("txtBearing", "Text", "10")
+    await fire("cmdGo", "Click")
+    await settle(1.5)
+    check(val(await get("segAz", "Value")) == 10, "Go 10: arrives at 10", await get("segAz", "Value"))
 
 
 sys.exit(1 if asyncio.run(main()) else 0)

@@ -12,6 +12,17 @@
 # Every command ends with a carriage return. The panel asks twice a second and moves the
 # needle only when the rotator answers: the needle is where the antenna IS, not where we
 # asked it to go.
+#
+# Two settings for real rotators (environment variables, like ROTATOR_PORT):
+#     ROTATOR_RANGE=450   a 450-degree rotator (G-800/1000/2800DXA, G-5500): it can turn 90
+#                         degrees past its stop, so the panel uses that overlap to take the
+#                         shorter way, and sends P45 when it connects. (ROTATOR_RANGE=360
+#                         sends P36.) Not set: 360, and the panel sends neither.
+#     ROTATOR_STOP=S      the rotator's end stop is at south (some controllers are south-
+#                         centred). The GS-232B always counts from the stop, so AZ=000 means
+#                         south; the panel adds 180 to show true bearings. Default: N.
+# Everything the panel shows and you type is a true compass bearing; "raw" angles are the
+# rotator's own, counted clockwise from its stop.
 
 import math
 import os
@@ -23,7 +34,9 @@ last_az = None         # the reading before, to see whether it's turning
 target = None          # where we asked it to go (None after a stop)
 aim = None             # while dragging on the compass: the bearing under the mouse
 last_answer = 0.0      # time of the rotator's last reply
-MAX_AZ = 360           # the rotator's clockwise end stop (450 for a 450-degree rotator)
+RANGE_SET = os.environ.get("ROTATOR_RANGE", "").strip()
+MAX_AZ = 450 if RANGE_SET == "450" else 360               # raw clockwise end stop
+OFFSET = 180 if os.environ.get("ROTATOR_STOP", "N").strip().upper().startswith("S") else 0
 
 
 # ---- helpers ---------------------------------------------------------------------------
@@ -40,12 +53,27 @@ def send(f, cmd):
         f.ser1.Write(cmd + "\r")
 
 
-def go(f, deg):
+def true_of(raw):
+    """The rotator's angle -> compass bearing."""
+    return (raw + OFFSET) % 360
+
+
+def raw_for(bearing, now=None):
+    """Compass bearing -> the rotator angle to send. A bearing can be reachable two ways (on a
+    450-degree rotator, or right at the stop): take the one nearest where it is now."""
+    r = (int(round(bearing)) - OFFSET) % 360
+    ways = [a for a in (r, r + 360) if a <= MAX_AZ]
+    if now is None:
+        return ways[0]
+    return min(ways, key=lambda a: abs(a - now))
+
+
+def go(f, bearing):
     global target
-    deg = int(round(deg)) % 360 if deg != MAX_AZ else MAX_AZ
-    target = deg
-    send(f, f"M{deg:03d}")
-    log(f, f"turn to {deg} degrees")
+    target = raw_for(bearing, az)
+    send(f, f"M{target:03d}")
+    note = f" (rotator {target})" if target != true_of(target) else ""
+    log(f, f"turn to {true_of(target)} degrees{note}")
     show(f)
 
 
@@ -56,12 +84,15 @@ def Form_Load(f):
     f.txtMyGrid.Text = os.environ.get("MY_GRID", "FN31")
     draw(f)
     log(f, "panel started, rotator at " + os.environ.get("ROTATOR_PORT", "socket://127.0.0.1:2323 (simulator)"))
+    log(f, f"{MAX_AZ}-degree rotator, end stop at {'south' if OFFSET else 'north'}")
 
 
 def ser1_Connected(f):
     f.shpLink.FillColor = "gold"
     f.lblLink.Caption = f"Port open ({f.ser1.DeviceName}), asking the rotator..."
     f.tmrPoll.Enabled = True
+    if RANGE_SET in ("360", "450"):
+        send(f, "P36" if MAX_AZ == 360 else "P45")
     send(f, "C2")
 
 
@@ -116,12 +147,12 @@ def ser1_DataArrival(f, line):
 def show(f):
     global target
     if az is not None:
-        f.segAz.Value = az
+        f.segAz.Value = true_of(az)
     turning = az is not None and last_az is not None and az != last_az
     if target is not None and az == target and not turning:
         log(f, f"arrived at {az} degrees")
         target = None
-    f.lblTarget.Caption = f"target: {target} deg" if target is not None else "target: --"
+    f.lblTarget.Caption = f"target: {true_of(target)} deg" if target is not None else "target: --"
     f.lblMoving.Caption = "turning..." if turning else "stopped"
     f.lblMoving.ForeColor = "dark orange" if turning else "black"
     draw(f)
@@ -150,22 +181,28 @@ def draw(f):
         x, y = xy(d, 0.73)
         p.Print(name, x, y, "white", anchor="center")
     # the end stop: a rotator turns from here clockwise to MAX_AZ, never through it
-    p.Line(-0.04, 1.03, 0.04, 1.17, "#d62728", box=True, fill=True)
-    p.Print("stop", 0.08, 1.16, "#d62728")
+    if MAX_AZ > 360:                                          # the overlap past the stop
+        for d in range(OFFSET, OFFSET + MAX_AZ - 360, 3):
+            p.Line(*xy(d, 1.04), *xy(d + 3, 1.04), "#d62728", width=3)
+    sx, sy = xy(OFFSET, 1.1)
+    p.Circle(sx, sy, 0.05, "#d62728", fill="#d62728")
+    p.Print("stop", *xy(OFFSET + 9, 1.17), "#d62728", anchor="center")
     if aim is not None:                                       # where you're about to send it
         x, y = xy(aim, 1.0)
         p.Line(0, 0, x, y, "gray60", width=1)
         p.Print(f"{aim:.0f}", *xy(aim, 1.12), "gray80", anchor="center")
     if target is not None:                                    # where it's going
-        tx, ty = xy(target, 1.0)
-        lx, ly = xy(target - 4, 1.12)
-        rx, ry = xy(target + 4, 1.12)
+        tb = true_of(target)
+        tx, ty = xy(tb, 1.0)
+        lx, ly = xy(tb - 4, 1.12)
+        rx, ry = xy(tb + 4, 1.12)
         p.Polygon([(tx, ty), (lx, ly), (rx, ry)], "gold", fill="gold")
     if az is not None:                                        # where it IS
-        tip = xy(az, 0.95)
-        left = xy(az - 90, 0.06)
-        right = xy(az + 90, 0.06)
-        tail = xy(az + 180, 0.25)
+        a = true_of(az)
+        tip = xy(a, 0.95)
+        left = xy(a - 90, 0.06)
+        right = xy(a + 90, 0.06)
+        tail = xy(a + 180, 0.25)
         p.Polygon([tip, left, tail, right], "white", fill="dodger blue")
     p.Circle(0, 0, 0.05, "white", fill="gray30")
 
@@ -230,8 +267,8 @@ def sldSpeed_Change(f):
 
 def cmdGo_Click(f):
     t = f.txtBearing.Text.strip()
-    if not re.fullmatch(r"\d{1,3}", t) or int(t) > MAX_AZ:
-        log(f, f"bearing must be 0 to {MAX_AZ}")
+    if not re.fullmatch(r"\d{1,3}", t) or int(t) > 360:
+        log(f, "bearing must be 0 to 360")
         return
     go(f, int(t))
 

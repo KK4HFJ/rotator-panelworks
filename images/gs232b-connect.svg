@@ -1,0 +1,43 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1200" height="800" fill="#f6f7f9"/>
+<text x="600" y="52" font-size="38" font-weight="bold" text-anchor="middle" fill="#1d2733">Connecting a real GS-232B</text>
+<!-- route A -->
+<text x="50" y="108" font-size="26" font-weight="bold" fill="#1d3b5c">A. From a PC or Pi, with a USB cable</text>
+<rect x="50" y="125" width="200" height="90" rx="12" fill="#1d3b5c"/>
+<text x="150" y="163" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff">PC / Pi</text>
+<text x="150" y="195" font-size="19" text-anchor="middle" fill="#cfe0f0">the panel</text>
+<rect x="320" y="135" width="260" height="70" rx="10" fill="#5a6b7a"/>
+<text x="450" y="166" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">USB-to-RS-232</text>
+<text x="450" y="192" font-size="17" text-anchor="middle" fill="#e8edf2">adapter (DB-9 male)</text>
+<rect x="650" y="135" width="250" height="70" rx="10" fill="#8a6d1d"/>
+<text x="775" y="166" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">straight-through</text>
+<text x="775" y="192" font-size="17" text-anchor="middle" fill="#fff3d6">DB-9 F-F (not null-modem)</text>
+<g stroke="#1d2733" stroke-width="5"><line x1="250" y1="170" x2="320" y2="170"/><line x1="580" y1="170" x2="650" y2="170"/><line x1="900" y1="170" x2="960" y2="170"/></g>
+<!-- route B -->
+<text x="50" y="275" font-size="26" font-weight="bold" fill="#2a7a3b">B. Over Wi-Fi: ESP32 + MAX3232 (gs232_bridge)</text>
+<rect x="50" y="295" width="250" height="300" rx="14" fill="#1d3b5c"/>
+<text x="175" y="335" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">ESP32</text>
+<g font-size="21" fill="#fff"><text x="70" y="395">GPIO 17 (TX2)</text><text x="70" y="455">GPIO 16 (RX2)</text><text x="70" y="515">GPIO 4 (low)</text><text x="70" y="570">3V3 / GND</text></g>
+<g fill="#ffd27f"><circle cx="290" cy="388" r="8"/><circle cx="290" cy="448" r="8"/><circle cx="290" cy="508" r="8"/><circle cx="290" cy="563" r="8"/></g>
+<rect x="420" y="295" width="300" height="300" rx="14" fill="#2a7a3b"/>
+<text x="570" y="335" font-size="26" font-weight="bold" text-anchor="middle" fill="#fff">MAX3232</text>
+<g font-size="20" fill="#fff"><text x="440" y="395">T1IN</text><text x="440" y="455">R1OUT</text><text x="440" y="515">T2IN</text><text x="440" y="570">VCC / GND</text>
+<text x="700" y="395" text-anchor="end">T1OUT</text><text x="700" y="455" text-anchor="end">R1IN</text><text x="700" y="515" text-anchor="end">T2OUT</text></g>
+<g fill="#ffd27f"><circle cx="430" cy="388" r="8"/><circle cx="430" cy="448" r="8"/><circle cx="430" cy="508" r="8"/><circle cx="430" cy="563" r="8"/><circle cx="710" cy="388" r="8"/><circle cx="710" cy="448" r="8"/><circle cx="710" cy="508" r="8"/><circle cx="710" cy="563" r="8"/></g>
+<g stroke-width="5"><line x1="290" y1="388" x2="430" y2="388" stroke="#ff7f0e"/><line x1="290" y1="448" x2="430" y2="448" stroke="#17becf"/><line x1="290" y1="508" x2="430" y2="508" stroke="#e377c2"/><line x1="290" y1="563" x2="430" y2="563" stroke="#111"/></g>
+<!-- GS-232B DB-9 -->
+<rect x="960" y="125" width="200" height="470" rx="14" fill="#30343a"/>
+<text x="1060" y="165" font-size="24" font-weight="bold" text-anchor="middle" fill="#fff">GS-232B</text>
+<text x="1060" y="192" font-size="17" text-anchor="middle" fill="#c8ccd2">RS-232C, DB-9 male</text>
+<g font-size="20" fill="#fff"><text x="985" y="395">pin 3 (RxD)</text><text x="985" y="455">pin 2 (TxD)</text><text x="985" y="515">pin 7 (RTS)</text><text x="985" y="570">pin 5 (GND)</text></g>
+<g fill="#ffd27f"><circle cx="970" cy="388" r="8"/><circle cx="970" cy="448" r="8"/><circle cx="970" cy="508" r="8"/><circle cx="970" cy="563" r="8"/></g>
+<g stroke-width="5"><line x1="710" y1="388" x2="970" y2="388" stroke="#ff7f0e"/><line x1="710" y1="448" x2="970" y2="448" stroke="#17becf"/><line x1="710" y1="508" x2="970" y2="508" stroke="#e377c2"/><line x1="710" y1="563" x2="970" y2="563" stroke="#111"/></g>
+<!-- notes -->
+<rect x="50" y="620" width="1110" height="160" rx="12" fill="#ffffff" stroke="#c4ccd4" stroke-width="2"/>
+<g font-size="20" fill="#1d2733">
+<text x="72" y="655">• 9600 baud, 8N1. Start the panel, then switch the GS-232B on: it sets its baud rate from the first CRs.</text>
+<text x="72" y="688">• The GS-232B's 5-pin AZ cable goes to the rotator controller's EXT CONTROL socket; it needs 12 V DC, 70 mA.</text>
+<text x="72" y="721">• RS-232 swings ±6 to ±12 V: never wire the DB-9 straight to an ESP32 or Raspberry Pi pin.</text>
+<text x="72" y="754">• Check first: with the GS-232B on, pin 2 idles at about -6 to -12 V against pin 5. That one goes to R1IN.</text>
+</g>
+</svg>
