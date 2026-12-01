@@ -176,6 +176,6 @@ def one_line(html):
 if __name__ == "__main__":
     data = {"title": TITLE, "intro": one_line(INTRO), "supplies": one_line(SUPPLIES),
             "steps": [{"title": t, "images": [RAW + i for i in imgs], "html": one_line(h)} for t, imgs, h in STEPS],
-            "cover": RAW + "pointer-headings.jpg", "intro_images": [RAW + "panel-running.png"]}
+            "cover": RAW + "pointer-headings.jpg", "intro_images": [RAW + "pointer-headings.jpg", RAW + "panel-running.png"]}
     json.dump(data, open("instructable.json", "w"), indent=1)
     print(len(TITLE), "chars in title;", len(data["steps"]), "steps")

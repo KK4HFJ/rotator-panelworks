@@ -11,6 +11,8 @@ A desktop panel for an **antenna rotator with a Yaesu GS-232B computer interface
   the great-circle bearing and distance (short or long path) and turns there.
 - It never turns through the end stop at north, just like the real rotator, so the coax doesn't wind up.
 
+**Step-by-step tutorial:** [Antenna Rotator Controller With a Click-to-Turn Compass on Instructables](https://www.instructables.com/Antenna-Rotator-Controller-With-a-Click-to-Turn-Co/)
+
 ![The panel running](images/panel-running.png)
 
 There's no rotator on my desk, so the repo also has:
