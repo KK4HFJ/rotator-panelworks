@@ -134,7 +134,7 @@ def picCompass_Click(f, x, y):          # let go: send it
 <li><b>Zero it:</b> turn the pointer to north by hand before the first power-up. It saves the position to EEPROM after every move, so it remembers across power cycles. If it ever gets out of step, point it north and send O.</li>
 <li>Set <b>ROTATOR_PORT</b> to the board's port and run the panel.</li>
 </ul>
-<p>The GS-232B part is in gs232.h, plain C++ with no Arduino calls, so I could test it on a PC first: 28 checks, from the replies to the long way round the end stop. The 28BYJ-48's gearbox is about 63.68:1, which works out to 4076 half-steps per turn; if yours comes up a little short or long after a full turn, change STEPS_PER_REV.</p>
+<p>The GS-232B part is in gs232.h, plain C++ with no Arduino calls, so I could test it on a PC first: 28 checks, from the replies to the long way round the end stop. Then on my classic ESP32: it builds in 21% of the flash, M090 swings the pointer a quarter turn clockwise in about 1.3 seconds, the panel drives it, and it remembers 120 degrees across a USB unplug. The 28BYJ-48's gearbox is about 63.68:1, which works out to 4076 half-steps per turn. Six full turns in a row landed back on my pencil mark, so that's right for mine; if yours creeps after a few turns, change STEPS_PER_REV (some are exactly 4096).</p><p>If yours turns the wrong way (some motors are wired the other way round), swap IN1 with IN4 and IN2 with IN3, or reverse the HALF_STEP table in the sketch.</p>
 """),
     ("It Works With hamlib Too", [], f"""
 <p>Because the model rotator speaks real GS-232B, it isn't tied to this panel. <a href="{HAMLIB}">Hamlib</a>'s rotctl drives it as model 603 (GS-232B) or 611 (GS-232B azimuth):</p>
@@ -142,7 +142,7 @@ def picCompass_Click(f, x, y):          # let go: send it
 P 120 0          (turn to 120)
 p                (where are you?  120)
 S                (stop)</pre>
-<p>I tested the sketch's GS-232B code and the simulator against hamlib 4.5.5's rotctl through a virtual serial port. Run rotctld with the same options and any program that talks to rotctld can point it, satellite trackers included.</p>
+<p>On Windows, hamlib 4.7.2's rotctl drove my ESP32 model rotator as both 603 and 611 (P 45 0, then p answered 45), and I tested the simulator against hamlib 4.5.5 on Linux too. Run rotctld with the same options and any program that talks to rotctld can point it, satellite trackers included.</p>
 <p>One thing to know: only one program can have a serial port open at a time. Close the panel before pointing rotctl at the same port, or put rotctld in the middle and have everything talk to it.</p>
 """),
     ("Going Further", [], f"""

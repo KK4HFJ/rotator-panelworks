@@ -83,7 +83,7 @@ void loop() {
     lastStepUs = nowUs;
     int dir = rot.nextStep();
     if (dir) {
-      phase = (phase + (dir > 0 ? 1 : 7)) & 7;
+      phase = (phase + (dir > 0 ? 7 : 1)) & 7;   // up the azimuth = clockwise, seen from the shaft end
       coils(HALF_STEP[phase]);
       coilsOn = true;
       rot.stepped(dir);

@@ -11,6 +11,14 @@
 #include <thread>
 #include <unistd.h>
 #include <fcntl.h>
+// Arduino.h defines these as macros; define them here too, so a clash shows up on the PC
+// (the first hardware build failed on a helper called degrees()).
+#define degrees(rad) ((rad) * 57.295779513082320876798)
+#define radians(deg) ((deg) * 0.017453292519943295769)
+#define min(a, b) ((a) < (b) ? (a) : (b))
+#define max(a, b) ((a) > (b) ? (a) : (b))
+#define abs(x) ((x) > 0 ? (x) : -(x))
+#define constrain(amt, low, high) ((amt) < (low) ? (low) : ((amt) > (high) ? (high) : (amt)))
 #include "gs232.h"
 
 static std::string got;

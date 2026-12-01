@@ -78,7 +78,8 @@ class Gs232 {
   long stepsFor(long deg) const { return (deg * spr_ + 180) / 360; }
 
   // "123" -> 123; false unless it's 1-3 digits and nothing else
-  static bool degrees(const char *s, long *v) {
+  // (not "degrees": Arduino.h defines degrees() as a macro)
+  static bool parseDegrees(const char *s, long *v) {
     int n = 0;
     while (s[n] >= '0' && s[n] <= '9') n++;
     if (n == 0 || n > 3) return false;
@@ -101,7 +102,7 @@ class Gs232 {
     if (!strcmp(c, "C")) { report(true, false); return; }
     if (!strcmp(c, "C2")) { report(true, true); return; }
     if (!strcmp(c, "B")) { report(false, true); return; }
-    if ((c[0] == 'M' || c[0] == 'W') && degrees(c + 1, &a) && a <= maxAz_) {
+    if ((c[0] == 'M' || c[0] == 'W') && parseDegrees(c + 1, &a) && a <= maxAz_) {
       target_ = stepsFor(a);             // W's elevation (after the space) is ignored
       reply("\r");
       return;

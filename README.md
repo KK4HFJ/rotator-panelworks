@@ -119,7 +119,20 @@ g++ -std=c++11 -Wall -Wextra -I../firmware/gs232_rotator test_gs232.cpp -o test_
   - that a bad grid square is refused.
   All 13 checks pass.
 
-**Not yet tested on hardware:** the sketch on a real board, and the panel against a real Yaesu GS-232B.
+**On hardware (1 Dec 2026)**, on a classic ESP32 with a ULN2003 and 28BYJ-48 (Arduino core 3.3.12): it builds clean (21 % flash, 6 % RAM), and every step passes:
+- `M090` turns clockwise and reaches 90 in about 1.3 s.
+- 350 → 10 goes the long way round.
+- `X1` slows it, `S` stops it, `Q` gets `?>`.
+- The panel drives it.
+- Six full turns land back on the mark, so 4076 half-steps per turn is right for that batch.
+- The position survives a USB unplug.
+- hamlib 4.7.2 `rotctl` works with models 603 and 611 on Windows.
+
+The first hardware build caught two things, both fixed:
+- a helper called `degrees()` clashed with Arduino's `degrees` macro (the host test now defines Arduino's macros, so a clash shows up on the PC too);
+- the step order turned the shaft counter-clockwise.
+
+Not tested: the Uno/Mega build on a real board, and the panel against a real Yaesu GS-232B.
 
 ## License
 
