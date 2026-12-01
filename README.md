@@ -83,11 +83,15 @@ The GS-232B plugs into the rotator controller's **EXT CONTROL** socket with its 
 12 V DC (70 mA), and has a **DB-9 male RS-232C** port: 9600 baud, 8N1, pin 2 TxD, 3 RxD, 5 ground,
 7 RTS, 8 CTS.
 
-- **USB:** a USB-to-RS-232 adapter plus a **straight-through** DB-9 female-to-female cable (not
-  null-modem). On Linux or a Pi, add yourself to the `dialout` group.
+- **USB (no ESP32 needed):** a USB-to-RS-232 adapter plus a **straight-through** DB-9 female-to-female
+  cable (not null-modem), and PanelWorks talks to the GS-232B directly. On Linux or a Pi, add
+  yourself to the `dialout` group.
 - **Wi-Fi:** `firmware/gs232_bridge` on an ESP32 with a MAX3232 board, wired as above. Copy
   `secrets.example.h` to `secrets.h` with your Wi-Fi details, upload, and set
   `ROTATOR_PORT=socket://rotator.local:2323` (or the IP it prints on USB).
+- **From far away:** use a VPN such as Tailscale between the shack and your laptop or phone, and run
+  the panel in the shack with `--web --pin 4321` (or point a remote panel at the bridge). Never
+  forward port 2323 to the internet: GS-232B has no password.
 - **RS-232 swings ±6 to ±12 V.** Never wire it straight to an ESP32 or Raspberry Pi pin. Check first:
   with the GS-232B on, pin 2 idles at about −6 to −12 V against pin 5; that's the one for R1IN.
 - **Baud rate:** the GS-232B sets it from the first carriage returns it receives within 15 s of
