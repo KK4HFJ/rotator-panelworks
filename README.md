@@ -90,8 +90,13 @@ The replies follow hamlib's GS-232B driver (`AZ=aaa  EL=eee`). The older GS-232A
    - Uno/Nano/Mega: D8–D11.
    - Power: + to 5 V (the classic ESP32's VIN, or the Uno's 5V). An ESP32-S3 DevKit's 5V pin is an input, so feed the ULN2003 from a separate 5 V supply, with the grounds joined.
 2. Open `firmware/gs232_rotator/gs232_rotator.ino` in the Arduino IDE (keep `gs232.h` beside it), pick your board, and upload.
-3. Turn the pointer to north by hand. That's the counter-clockwise stop: 0 degrees.
-4. Set `ROTATOR_PORT` to the board's port and run the panel.
+3. Screw or tape the motor down, and fix the compass card to the same base. A loose motor twists on long moves (5 degrees after a full turn in testing); fixed down, it repeats within about 1 degree of gear backlash.
+4. Turn the pointer to north by hand. That's the counter-clockwise stop: 0 degrees.
+5. Set `ROTATOR_PORT` to the board's port and run the panel.
+
+![The breadboard: classic ESP32 DevKit and ULN2003](images/breadboard.jpg)
+
+![The pointer sent to 0, 90, 180 and 270 degrees, motor screwed down](images/pointer-headings.jpg)
 
 The position is saved to EEPROM a couple of seconds after each move, so it survives a power cycle. If it ever gets out of step, point it north and send `O` (in this sketch that means "here is 0").
 
