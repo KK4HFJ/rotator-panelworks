@@ -31,6 +31,7 @@ There's no rotator on my desk, so the repo also has:
 | `firmware/gs232_rotator/` | The model rotator sketch (`gs232_rotator.ino`) and its GS-232B core (`gs232.h`) |
 | `test/test_gs232.cpp` | Tests for `gs232.h` on a PC, and a stand-in board for hamlib |
 | `test/panel_test.py` | Drives the panel against the simulator through PanelWorks' MCP server |
+| `hardware/compass-card.pdf` | A printable compass card and pointer for the model rotator (US Letter or A4, print at 100%) |
 | `images/` | Screenshots and diagrams |
 
 ## Quick start

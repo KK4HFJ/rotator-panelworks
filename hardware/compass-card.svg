@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215.9mm" height="279.4mm" viewBox="0 0 215.9 279.4" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="215.9" height="279.4" fill="white"/>
+<text x="107.95" y="12" font-size="6" font-weight="bold" text-anchor="middle">GS-232B model rotator: compass card</text>
+<text x="107.95" y="18.5" font-size="3.2" text-anchor="middle" fill="#444">Print at 100% (Actual size, no "fit to page"). Check: the scale bar at the bottom must measure 50 mm.</text>
+<circle cx="107.95" cy="88" r="55" fill="none" stroke="black" stroke-width="0.6"/>
+<circle cx="107.95" cy="88" r="43" fill="none" stroke="#999" stroke-width="0.25"/>
+<line x1="107.95" y1="33.00" x2="107.95" y2="40.00" stroke="black" stroke-width="0.6"/>
+<line x1="112.74" y1="33.21" x2="112.53" y2="35.70" stroke="black" stroke-width="0.3"/>
+<line x1="117.50" y1="33.84" x2="116.72" y2="38.27" stroke="black" stroke-width="0.3"/>
+<line x1="122.19" y1="34.87" x2="121.54" y2="37.29" stroke="black" stroke-width="0.3"/>
+<line x1="126.76" y1="36.32" x2="125.22" y2="40.55" stroke="black" stroke-width="0.3"/>
+<line x1="131.19" y1="38.15" x2="130.14" y2="40.42" stroke="black" stroke-width="0.3"/>
+<line x1="135.45" y1="40.37" x2="131.95" y2="46.43" stroke="black" stroke-width="0.6"/>
+<line x1="139.50" y1="42.95" x2="138.06" y2="44.99" stroke="black" stroke-width="0.3"/>
+<line x1="143.30" y1="45.87" x2="140.41" y2="49.31" stroke="black" stroke-width="0.3"/>
+<line x1="146.84" y1="49.11" x2="145.07" y2="50.88" stroke="black" stroke-width="0.3"/>
+<line x1="150.08" y1="52.65" x2="146.64" y2="55.54" stroke="black" stroke-width="0.3"/>
+<line x1="153.00" y1="56.45" x2="150.96" y2="57.89" stroke="black" stroke-width="0.3"/>
+<line x1="155.58" y1="60.50" x2="149.52" y2="64.00" stroke="black" stroke-width="0.6"/>
+<line x1="157.80" y1="64.76" x2="155.53" y2="65.81" stroke="black" stroke-width="0.3"/>
+<line x1="159.63" y1="69.19" x2="155.40" y2="70.73" stroke="black" stroke-width="0.3"/>
+<line x1="161.08" y1="73.76" x2="158.66" y2="74.41" stroke="black" stroke-width="0.3"/>
+<line x1="162.11" y1="78.45" x2="157.68" y2="79.23" stroke="black" stroke-width="0.3"/>
+<line x1="162.74" y1="83.21" x2="160.25" y2="83.42" stroke="black" stroke-width="0.3"/>
+<line x1="162.95" y1="88.00" x2="155.95" y2="88.00" stroke="black" stroke-width="0.6"/>
+<line x1="162.74" y1="92.79" x2="160.25" y2="92.58" stroke="black" stroke-width="0.3"/>
+<line x1="162.11" y1="97.55" x2="157.68" y2="96.77" stroke="black" stroke-width="0.3"/>
+<line x1="161.08" y1="102.24" x2="158.66" y2="101.59" stroke="black" stroke-width="0.3"/>
+<line x1="159.63" y1="106.81" x2="155.40" y2="105.27" stroke="black" stroke-width="0.3"/>
+<line x1="157.80" y1="111.24" x2="155.53" y2="110.19" stroke="black" stroke-width="0.3"/>
+<line x1="155.58" y1="115.50" x2="149.52" y2="112.00" stroke="black" stroke-width="0.6"/>
+<line x1="153.00" y1="119.55" x2="150.96" y2="118.11" stroke="black" stroke-width="0.3"/>
+<line x1="150.08" y1="123.35" x2="146.64" y2="120.46" stroke="black" stroke-width="0.3"/>
+<line x1="146.84" y1="126.89" x2="145.07" y2="125.12" stroke="black" stroke-width="0.3"/>
+<line x1="143.30" y1="130.13" x2="140.41" y2="126.69" stroke="black" stroke-width="0.3"/>
+<line x1="139.50" y1="133.05" x2="138.06" y2="131.01" stroke="black" stroke-width="0.3"/>
+<line x1="135.45" y1="135.63" x2="131.95" y2="129.57" stroke="black" stroke-width="0.6"/>
+<line x1="131.19" y1="137.85" x2="130.14" y2="135.58" stroke="black" stroke-width="0.3"/>
+<line x1="126.76" y1="139.68" x2="125.22" y2="135.45" stroke="black" stroke-width="0.3"/>
+<line x1="122.19" y1="141.13" x2="121.54" y2="138.71" stroke="black" stroke-width="0.3"/>
+<line x1="117.50" y1="142.16" x2="116.72" y2="137.73" stroke="black" stroke-width="0.3"/>
+<line x1="112.74" y1="142.79" x2="112.53" y2="140.30" stroke="black" stroke-width="0.3"/>
+<line x1="107.95" y1="143.00" x2="107.95" y2="136.00" stroke="black" stroke-width="0.6"/>
+<line x1="103.16" y1="142.79" x2="103.37" y2="140.30" stroke="black" stroke-width="0.3"/>
+<line x1="98.40" y1="142.16" x2="99.18" y2="137.73" stroke="black" stroke-width="0.3"/>
+<line x1="93.71" y1="141.13" x2="94.36" y2="138.71" stroke="black" stroke-width="0.3"/>
+<line x1="89.14" y1="139.68" x2="90.68" y2="135.45" stroke="black" stroke-width="0.3"/>
+<line x1="84.71" y1="137.85" x2="85.76" y2="135.58" stroke="black" stroke-width="0.3"/>
+<line x1="80.45" y1="135.63" x2="83.95" y2="129.57" stroke="black" stroke-width="0.6"/>
+<line x1="76.40" y1="133.05" x2="77.84" y2="131.01" stroke="black" stroke-width="0.3"/>
+<line x1="72.60" y1="130.13" x2="75.49" y2="126.69" stroke="black" stroke-width="0.3"/>
+<line x1="69.06" y1="126.89" x2="70.83" y2="125.12" stroke="black" stroke-width="0.3"/>
+<line x1="65.82" y1="123.35" x2="69.26" y2="120.46" stroke="black" stroke-width="0.3"/>
+<line x1="62.90" y1="119.55" x2="64.94" y2="118.11" stroke="black" stroke-width="0.3"/>
+<line x1="60.32" y1="115.50" x2="66.38" y2="112.00" stroke="black" stroke-width="0.6"/>
+<line x1="58.10" y1="111.24" x2="60.37" y2="110.19" stroke="black" stroke-width="0.3"/>
+<line x1="56.27" y1="106.81" x2="60.50" y2="105.27" stroke="black" stroke-width="0.3"/>
+<line x1="54.82" y1="102.24" x2="57.24" y2="101.59" stroke="black" stroke-width="0.3"/>
+<line x1="53.79" y1="97.55" x2="58.22" y2="96.77" stroke="black" stroke-width="0.3"/>
+<line x1="53.16" y1="92.79" x2="55.65" y2="92.58" stroke="black" stroke-width="0.3"/>
+<line x1="52.95" y1="88.00" x2="59.95" y2="88.00" stroke="black" stroke-width="0.6"/>
+<line x1="53.16" y1="83.21" x2="55.65" y2="83.42" stroke="black" stroke-width="0.3"/>
+<line x1="53.79" y1="78.45" x2="58.22" y2="79.23" stroke="black" stroke-width="0.3"/>
+<line x1="54.82" y1="73.76" x2="57.24" y2="74.41" stroke="black" stroke-width="0.3"/>
+<line x1="56.27" y1="69.19" x2="60.50" y2="70.73" stroke="black" stroke-width="0.3"/>
+<line x1="58.10" y1="64.76" x2="60.37" y2="65.81" stroke="black" stroke-width="0.3"/>
+<line x1="60.32" y1="60.50" x2="66.38" y2="64.00" stroke="black" stroke-width="0.6"/>
+<line x1="62.90" y1="56.45" x2="64.94" y2="57.89" stroke="black" stroke-width="0.3"/>
+<line x1="65.82" y1="52.65" x2="69.26" y2="55.54" stroke="black" stroke-width="0.3"/>
+<line x1="69.06" y1="49.11" x2="70.83" y2="50.88" stroke="black" stroke-width="0.3"/>
+<line x1="72.60" y1="45.87" x2="75.49" y2="49.31" stroke="black" stroke-width="0.3"/>
+<line x1="76.40" y1="42.95" x2="77.84" y2="44.99" stroke="black" stroke-width="0.3"/>
+<line x1="80.45" y1="40.37" x2="83.95" y2="46.43" stroke="black" stroke-width="0.6"/>
+<line x1="84.71" y1="38.15" x2="85.76" y2="40.42" stroke="black" stroke-width="0.3"/>
+<line x1="89.14" y1="36.32" x2="90.68" y2="40.55" stroke="black" stroke-width="0.3"/>
+<line x1="93.71" y1="34.87" x2="94.36" y2="37.29" stroke="black" stroke-width="0.3"/>
+<line x1="98.40" y1="33.84" x2="99.18" y2="38.27" stroke="black" stroke-width="0.3"/>
+<line x1="103.16" y1="33.21" x2="103.37" y2="35.70" stroke="black" stroke-width="0.3"/>
+<text x="107.95" y="46.50" font-size="6" font-weight="bold" text-anchor="middle">N</text>
+<text x="129.70" y="51.63" font-size="3.6" font-weight="normal" text-anchor="middle">30</text>
+<text x="145.62" y="67.55" font-size="3.6" font-weight="normal" text-anchor="middle">60</text>
+<text x="151.45" y="90.00" font-size="6" font-weight="bold" text-anchor="middle">E</text>
+<text x="145.62" y="111.05" font-size="3.6" font-weight="normal" text-anchor="middle">120</text>
+<text x="129.70" y="126.97" font-size="3.6" font-weight="normal" text-anchor="middle">150</text>
+<text x="107.95" y="133.50" font-size="6" font-weight="bold" text-anchor="middle">S</text>
+<text x="86.20" y="126.97" font-size="3.6" font-weight="normal" text-anchor="middle">210</text>
+<text x="70.28" y="111.05" font-size="3.6" font-weight="normal" text-anchor="middle">240</text>
+<text x="64.45" y="90.00" font-size="6" font-weight="bold" text-anchor="middle">W</text>
+<text x="70.28" y="67.55" font-size="3.6" font-weight="normal" text-anchor="middle">300</text>
+<text x="86.20" y="51.63" font-size="3.6" font-weight="normal" text-anchor="middle">330</text>
+<rect x="106.75" y="26.5" width="2.4" height="5.5" fill="#d62728"/>
+<text x="110.95" y="30.5" font-size="3" fill="#d62728">end stop (0 / 360)</text>
+<circle cx="107.95" cy="88" r="5" fill="none" stroke="black" stroke-width="0.35" stroke-dasharray="1 0.8"/>
+<line x1="100.95" y1="88" x2="114.95" y2="88" stroke="#999" stroke-width="0.2"/>
+<line x1="107.95" y1="81" x2="107.95" y2="95" stroke="#999" stroke-width="0.2"/>
+<text x="107.95" y="149" font-size="3" text-anchor="middle" fill="#444">Cut out the 10 mm circle in the middle (dashed) so the card slips over the shaft and its round boss.</text>
+<polygon points="50.00,158.00 46.00,167.00 48.40,167.00 48.40,196.00 45.50,200.00 48.40,203.00 48.40,212.00 51.60,212.00 51.60,203.00 54.50,200.00 51.60,196.00 51.60,167.00 54.00,167.00" fill="#d62728" stroke="black" stroke-width="0.35"/>
+<path d="M 48.5 198 L 48.5 202 A 2.5 2.5 0 0 0 51.5 202 L 51.5 198 A 2.5 2.5 0 0 0 48.5 198 Z" fill="white" stroke="black" stroke-width="0.3"/>
+<text x="50" y="218" font-size="3" text-anchor="middle">pointer</text>
+<polygon points="165.00,158.00 161.00,167.00 163.40,167.00 163.40,196.00 160.50,200.00 163.40,203.00 163.40,212.00 166.60,212.00 166.60,203.00 169.50,200.00 166.60,196.00 166.60,167.00 169.00,167.00" fill="#d62728" stroke="black" stroke-width="0.35"/>
+<path d="M 163.5 198 L 163.5 202 A 2.5 2.5 0 0 0 166.5 202 L 166.5 198 A 2.5 2.5 0 0 0 163.5 198 Z" fill="white" stroke="black" stroke-width="0.3"/>
+<text x="165" y="218" font-size="3" text-anchor="middle">spare pointer</text>
+<text x="107.95" y="180" font-size="3" text-anchor="middle" fill="#444">The white shape at the pivot is the shaft hole:</text>
+<text x="107.95" y="184.5" font-size="3" text-anchor="middle" fill="#444">5 mm round with two flats, so the pointer can't slip.</text>
+<text x="18" y="228" font-size="3.5" font-weight="bold">How to use it:</text>
+<text x="18" y="232.4" font-size="3.0" font-weight="normal">1. Print this page at 100%. Glue it to thin card (a cereal box is perfect) and let it dry.</text>
+<text x="18" y="236.8" font-size="3.0" font-weight="normal">2. Cut out the compass card and its centre hole, and one pointer. Prick out the pointer's shaft hole</text>
+<text x="18" y="241.20000000000002" font-size="3.0" font-weight="normal">    with a pin or a small drill so it pushes onto the motor shaft and stays put.</text>
+<text x="18" y="245.60000000000002" font-size="3.0" font-weight="normal">3. Lay the card over the 28BYJ-48, shaft through the centre hole, N towards the back of your bench.</text>
+<text x="18" y="250.00000000000003" font-size="3.0" font-weight="normal">    A dab of tack or tape on the motor body keeps the card from turning.</text>
+<text x="18" y="254.40000000000003" font-size="3.0" font-weight="normal">4. With the board unplugged, turn the pointer by hand to N. That's 0 degrees, the end stop.</text>
+<text x="18" y="258.8" font-size="3.0" font-weight="normal">    (Or plug in, then send O: it means 'here is 0'.)</text>
+<text x="18" y="263.2" font-size="3.0" font-weight="normal">5. Run the panel and click the compass: the pointer should swing clockwise to the bearing you clicked.</text>
+<text x="18" y="267.59999999999997" font-size="3.0" font-weight="normal">    If it goes the wrong way, swap IN1 with IN4 and IN2 with IN3 on the ULN2003 board.</text>
+<line x1="18" y1="272" x2="68" y2="272" stroke="black" stroke-width="0.8"/>
+<line x1="18" y1="270" x2="18" y2="274" stroke="black" stroke-width="0.6"/>
+<line x1="68" y1="270" x2="68" y2="274" stroke="black" stroke-width="0.6"/>
+<text x="72" y="273.2" font-size="3.2">50 mm</text>
+<text x="197.9" y="273.2" font-size="3" text-anchor="end" fill="#666">github.com/KK4HFJ/rotator-panelworks</text>
+</svg>

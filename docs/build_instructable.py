@@ -33,7 +33,7 @@ SUPPLIES = f"""
 <li>An ESP32 dev board (classic or S3), or an Arduino Uno, Nano or Mega</li>
 <li>A 28BYJ-48 stepper with its ULN2003 driver board (usually sold together)</li>
 <li>Six jumper wires and a USB cable</li>
-<li>A pointer and a compass card: paper works, or 3D-print one</li>
+<li>A pointer and a compass card: print hardware/compass-card.pdf from the project, glue it to thin card, and cut them out</li>
 </ul></li>
 <li>No hardware at all? Nothing else. The simulator stands in for the rotator.</li>
 </ul>
