@@ -132,6 +132,8 @@ The first hardware build caught two things, both fixed:
 - a helper called `degrees()` clashed with Arduino's `degrees` macro (the host test now defines Arduino's macros, so a clash shows up on the PC too);
 - the step order turned the shaft counter-clockwise.
 
+![The panel driving the ESP32 model rotator on COM7](images/panel-com7.png)
+
 Not tested: the Uno/Mega build on a real board, and the panel against a real Yaesu GS-232B.
 
 ## License

@@ -123,7 +123,7 @@ def picCompass_Click(f, x, y):          # let go: send it
 <p>As a check, FN31 (Connecticut) to JO01 (London) comes out at 52 degrees and 5,524 km, and FN31 to PM95 (Tokyo) at 334 degrees. Your own grid comes from the MY_GRID environment variable, so set it once (setx MY_GRID EM66) and it's filled in every time.</p>
 <p>The bearing is from the centre of each square, so it's within a degree or two, which is plenty for a beam.</p>
 """),
-    ("Build the Model Rotator", ["wiring.png"], """
+    ("Build the Model Rotator", ["wiring.png", "panel-com7.png"], """
 <p>No rotator on the bench? Mine is a <b>28BYJ-48 stepper</b> with a pointer glued to the shaft, over a paper compass card. The sketch in firmware/gs232_rotator makes the board behave like a GS-232B, so the panel can't tell the difference.</p>
 <ul>
 <li><b>Wire it</b> as in the diagram:<ul>
@@ -134,7 +134,7 @@ def picCompass_Click(f, x, y):          # let go: send it
 <li><b>Zero it:</b> turn the pointer to north by hand before the first power-up. It saves the position to EEPROM after every move, so it remembers across power cycles. If it ever gets out of step, point it north and send O.</li>
 <li>Set <b>ROTATOR_PORT</b> to the board's port and run the panel.</li>
 </ul>
-<p>The GS-232B part is in gs232.h, plain C++ with no Arduino calls, so I could test it on a PC first: 28 checks, from the replies to the long way round the end stop. Then on my classic ESP32: it builds in 21% of the flash, M090 swings the pointer a quarter turn clockwise in about 1.3 seconds, the panel drives it, and it remembers 120 degrees across a USB unplug. The 28BYJ-48's gearbox is about 63.68:1, which works out to 4076 half-steps per turn. Six full turns in a row landed back on my pencil mark, so that's right for mine; if yours creeps after a few turns, change STEPS_PER_REV (some are exactly 4096).</p><p>If yours turns the wrong way (some motors are wired the other way round), swap IN1 with IN4 and IN2 with IN3, or reverse the HALF_STEP table in the sketch.</p>
+<p>The GS-232B part is in gs232.h, plain C++ with no Arduino calls, so I could test it on a PC first: 28 checks, from the replies to the long way round the end stop. Then on my classic ESP32: it builds in 21% of the flash, M090 swings the pointer a quarter turn clockwise in about 1.3 seconds, the panel drives it, and it remembers 120 degrees across a USB unplug. The 28BYJ-48's gearbox is about 63.68:1, which works out to 4076 half-steps per turn. Six full turns in a row landed back on my pencil mark, so that's right for mine; if yours creeps after a few turns, change STEPS_PER_REV (some are exactly 4096).</p><p>The second picture is the panel on my Windows PC driving the real thing on COM7: I pointed it at JO01, and it turned to 52 degrees and stopped there.</p><p>If yours turns the wrong way (some motors are wired the other way round), swap IN1 with IN4 and IN2 with IN3, or reverse the HALF_STEP table in the sketch.</p>
 """),
     ("It Works With hamlib Too", [], f"""
 <p>Because the model rotator speaks real GS-232B, it isn't tied to this panel. <a href="{HAMLIB}">Hamlib</a>'s rotctl drives it as model 603 (GS-232B) or 611 (GS-232B azimuth):</p>
